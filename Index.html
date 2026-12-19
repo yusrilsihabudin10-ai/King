@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ki Yusril Dukun Online</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101019;color:white;font-family:Arial,sans-serif}
+header{padding:18px;text-align:center;background:#21152d}
+h1{color:#f4ce79;margin:5px}
+.sub{color:#c4b7d2;font-size:13px}
+.main{max-width:600px;margin:auto;padding:16px}
+.ki{background:linear-gradient(145deg,#30203e,#171421);border:1px solid #76518b;border-radius:20px;padding:20px;text-align:center}
+.avatar{font-size:100px}
+.robe{font-size:15px;color:#e7c88d}
+.speech{background:#fff;color:#25172d;padding:18px;border-radius:16px;margin-top:15px;min-height:90px;font-size:18px;line-height:1.5}
+.comment{background:#211d2a;border-radius:15px;padding:15px;margin-top:15px}
+.comment small{color:#b9a8ca}
+.name{font-weight:bold;color:#f4ce79;margin:8px 0}
+button,input{font-size:16px;border:0;border-radius:10px;padding:13px}
+button{background:#a56bd0;color:white;font-weight:bold}
+input{width:100%;background:#292532;color:white;margin:8px 0}
+button:active{opacity:.7}
+.status{color:#8ee2a8;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔮 KI YUSRIL DUKUN ONLINE</h1>
+<div class="sub">Pusat konsultasi dunia maya • Live Edition</div>
+</header>
+<div class="main">
+<div class="ki">
+<div class="avatar">🧙🏻‍♂️</div>
+<h2>Ki Yusril</h2>
+<div class="robe">Dukun Sunda • Serius tapi suka bercanda</div>
+<div class="speech" id="jawaban">
+Mangga, siapa selanjutnya? Jangan malu-malu, abdi teu menggigit.
+</div>
+<div class="status" id="status">● Ki Yusril sedang menunggu komentar</div>
+</div>
+<div class="comment">
+<small>💬 KOMENTAR PENGUNJUNG</small>
+<div class="name" id="nama">Belum ada pengunjung</div>
+<div id="pesan">Komentar akan muncul di sini.</div>
+</div>
+<div class="comment">
+<strong>📝 Simulasi komentar</strong>
+<input id="username" placeholder="@nama_tiktok">
+<input id="komentar" placeholder="Tulis pertanyaan pengunjung...">
+<button style="width:100%" onclick="jawab()">Kirim komentar demo</button>
+</div>
+</div>
+<script>
+const jawaban=[
+"Tenang, Nak. Hirup heula, ulah sagala dipikiran. Hirup mah lain lomba lari.",
+"Waduh, ieu mah kudu sabar. Sanajan sabar aya watesna, nya!",
+"Ceuk Ki Yusril, ulah poho dahar. Masalah mah teu kudu dibarengan ku lapar.",
+"Hmmm... masalah anjeun rada unik. Tapi ulah buru-buru nyerah.",
+"Sing tenang, Nak. Rezeki mah teu salah alamat, tapi kudu dijemput.",
+"Aduh, ieu mah lain masalah gaib, sigana kurang komunikasi wkwk."
+];
+function jawab(){
+let n=document.getElementById("username").value.trim()||"Pengunjung";
+let p=document.getElementById("komentar").value.trim();
+if(!p)return;
+document.getElementById("nama").innerText=n;
+document.getElementById("pesan").innerText=p;
+let j=jawaban[Math.floor(Math.random()*jawaban.length)];
+document.getElementById("jawaban").innerText=j;
+document.getElementById("status").innerText="● Ki Yusril sedang menjawab...";
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(j);
+u.lang="id-ID";
+u.rate=.88;
+u.pitch=.85;
+u.onend=()=>document.getElementById("status").innerText="● Menunggu komentar selanjutnya";
+speechSynthesis.speak(u);
+}
+document.getElementById("komentar").value="";
+}
+</script>
+</body>
+</html>
